@@ -48,8 +48,6 @@ Brave toimi saltilla plug and play tyylisesti. Tein cmd.run tilan yllä oleville
 
 Runelite on siis AppImage, eli se toimii ihan sellaisenaan ilman erillistä asennusta. Lisäsin taas cmd.run curlin, joka lataa AppImagen. Käytin samaa tekniikka kuin Discordin kanssa, eli lisäsin creates osan cmd.runiin. Sitten lisäsin vielä file.managedin ja mode 0755 AppImagelle, koska AppImage tarvitsee execute oikeuden.
 
-![](https://i.gyazo.com/ee781515ef2a0244c0b72ad6372e5fcc.png)
-
 
 ### Lähteet:
 
