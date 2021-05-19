@@ -209,7 +209,18 @@ Total run time:   51.966 s
 
 Sain tilasta tämän näköisen tulosteen. Tulosteessa näkyy, että paketteja olisi jo asennettu. Tämä johtuu siitä, että ajoin aluksi tilan ilman debug modea. Pysäytin tilan ajon ctrl+c ja ajoin uudestaan debug päällä.
 
-Tässä tilassa on vahingossa file.recurse etc/skel kansiolle ja näyttää virheellisesti, että kaikki olisi kunnossa.
+Tässä tilassa on vahingossa file.recurse etc/skel kansiolle ja näyttää virheellisesti, että kaikki olisi kunnossa. Huomasin testin jälkeen, että tuo cmd.run cp ei voi toimia muulla kuin minionilla, joka on masterin kanssa samalla koneella. Kokeilin vielä file.directory ja file.recurse tiloja mutta en saanut niitä toimimaan. Yksittäiset tiedostot liikkuvat minionille mutta kokonainen kansiorakenne ei toimi.
+
+Tässä vielä kuvia ohjelmista uudella desktopilla:
+
+![](https://i.gyazo.com/e3c9ec46a4084743d55f4d7c4329c5f3.png) Brave
+
+![](https://i.gyazo.com/a8699518f6d5e6ea254bb7549e5e7043.png) Discord
+
+![](https://i.gyazo.com/40da18e48bcf4303d92bf0035b8e5f5d.png) OBS studio
+
+![](https://i.gyazo.com/c33d47b6d3bbd5ab56146edb286100ed.png) Runelite
+
 
 ### Lähteet:
 
