@@ -58,6 +58,159 @@ Sitten varsinaiseen testiin. Ajoin masterilla tilan komennolla
 
 `sudo salt 'demo' state.apply modulitesti`
 
+demo:
+----------
+          ID: OBS-studio
+    Function: file.managed
+        Name: /etc/apt/sources.list.d/obsproject-ubuntu-obs-studio-bionic.list
+      Result: True
+     Comment: File /etc/apt/sources.list.d/obsproject-ubuntu-obs-studio-bionic.list is in the correct state
+     Started: 17:38:27.714415
+    Duration: 52.513 ms
+     Changes:   
+----------
+          ID: OBS-studio
+    Function: file.managed
+        Name: /etc/apt/trusted.gpg.d/obsproject_ubuntu_obs-studio.gpg
+      Result: True
+     Comment: File /etc/apt/trusted.gpg.d/obsproject_ubuntu_obs-studio.gpg is in the correct state
+     Started: 17:38:27.767098
+    Duration: 20.5 ms
+     Changes:   
+----------
+          ID: OBS-studio
+    Function: pkg.installed
+      Result: True
+     Comment: All specified packages are already installed
+     Started: 17:38:31.193419
+    Duration: 1094.3 ms
+     Changes:   
+----------
+          ID: Discord
+    Function: cmd.run
+        Name: curl -L -o /home/discord.deb https://discord.com/api/download?platform=linux&format=deb
+      Result: True
+     Comment: Command "curl -L -o /home/discord.deb https://discord.com/api/download?platform=linux&format=deb" run
+     Started: 17:38:32.289976
+    Duration: 3834.121 ms
+     Changes:   
+              ----------
+              pid:
+                  16184
+              retcode:
+                  0
+              stderr:
+                    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                                   Dload  Upload   Total   Spent    Left  Speed
+                  
+                    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+                  100   331  100   331    0     0   1497      0 --:--:-- --:--:-- --:--:--  1497
+                  
+                   41 68.2M   41 28.2M    0     0  46.5M      0  0:00:01 --:--:--  0:00:01 46.5M
+                   59 68.2M   59 40.6M    0     0  25.4M      0  0:00:02  0:00:01  0:00:01 12.4M
+                   77 68.2M   77 53.1M    0     0  20.4M      0  0:00:03  0:00:02  0:00:01 12.4M
+                   96 68.2M   96 65.4M    0     0  18.1M      0  0:00:03  0:00:03 --:--:-- 12.4M
+                  100 68.2M  100 68.2M    0     0  17.8M      0  0:00:03  0:00:03 --:--:-- 12.4M
+              stdout:
+----------
+          ID: Discord
+    Function: pkg.installed
+      Result: True
+     Comment: All specified packages are already installed
+     Started: 17:38:36.124273
+    Duration: 16.216 ms
+     Changes:   
+----------
+          ID: Brave
+    Function: cmd.run
+        Name: curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+      Result: True
+     Comment: Command "curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg" run
+     Started: 17:38:36.140635
+    Duration: 172.492 ms
+     Changes:   
+              ----------
+              pid:
+                  16198
+              retcode:
+                  0
+              stderr:
+              stdout:
+----------
+          ID: Brave
+    Function: cmd.run
+        Name: echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main"|sudo tee /etc/apt/sources.list.d/brave-browser-release.list
+      Result: True
+     Comment: Command "echo "deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main"|sudo tee /etc/apt/sources.list.d/brave-browser-release.list" run
+     Started: 17:38:36.313305
+    Duration: 10.989 ms
+     Changes:   
+              ----------
+              pid:
+                  16201
+              retcode:
+                  0
+              stderr:
+              stdout:
+                  deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main
+----------
+          ID: Brave
+    Function: pkg.installed
+      Result: True
+     Comment: The following packages were installed/updated: brave-browser
+     Started: 17:38:36.324463
+    Duration: 46486.706 ms
+     Changes:   
+              ----------
+              brave-browser:
+                  ----------
+                  new:
+                      1.24.85
+                  old:
+              brave-keyring:
+                  ----------
+                  new:
+                      1.12
+                  old:
+----------
+          ID: Runelite
+    Function: cmd.run
+        Name: curl -L -o /home/RuneLite.AppImage https://github.com/runelite/launcher/releases/download/2.1.5/RuneLite.AppImage
+      Result: True
+     Comment: /home/RuneLite.AppImage exists
+     Started: 17:39:22.813109
+    Duration: 0.59 ms
+     Changes:   
+----------
+          ID: Runelite
+    Function: file.managed
+        Name: /home/RuneLite.AppImage
+      Result: True
+     Comment: File /home/RuneLite.AppImage exists with proper permissions. No changes made.
+     Started: 17:39:22.815056
+    Duration: 11.483 ms
+     Changes:   
+----------
+          ID: /etc/skel
+    Function: file.recurse
+      Result: True
+     Comment: The directory /etc/skel is in the correct state
+     Started: 17:39:22.826623
+    Duration: 266.368 ms
+     Changes:   
+
+Summary for demo
+-------------
+Succeeded: 11 (changed=4)
+Failed:     0
+-------------
+Total states run:     11
+Total run time:   51.966 s
+
+Sain tilasta tämän näköisen tulosteen. Tulosteessa näkyy, että paketteja olisi jo asennettu. Tämä johtuu siitä, että ajoin aluksi tilan ilman debug modea. Pysäytin tilan ajon ctrl+c ja ajoin uudestaan debug päällä.
+
+Tässä tilassa on vahingossa file.recurse etc/skel kansiolle ja näyttää virheellisesti, että kaikki olisi kunnossa.
+
 ### Lähteet:
 
 OBS: https://obsproject.com/wiki/install-instructions#linux
