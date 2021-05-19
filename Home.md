@@ -34,21 +34,33 @@ Runelite on kolmannen osapuolen client Oldschool Runescape peliä varten. Runeli
 
 ## Salt
 
-OBS repot file managed. pkg installed obs-studio
+Aloitin lisäämällä OBS:n ohjelmakirjastoille file.managed tilat. Sitten lisäsin pkg.installed tilan OBS:n vaatimille paketeille ja viimesenä pakettina itse obs-studio. Tilan ajo ilmoitti, että kaikki on kunnossa eli toimii oikein tähän mennessä.
 
-Discord wget discordin sivuilta, extract paketti, luo symlink, file managed discord.desktop /usr/share/applications
+![](https://i.gyazo.com/ee781515ef2a0244c0b72ad6372e5fcc.png) Etsin ohjelmakirjastojen nimet aiemmin läpikäydyllä find komennolla.
 
-Brave asenna curl ja toinen paketti, command.run repot ja asenna brave, tee jotain hienoja asetuksia ja sitten file.managed.
+Discordin asennuksessa oli hieman ongelmia. curl ei jostain syystä tahtonut ladata tar.gz tiedostoa, vaan latasi ainoastaan .deb paketin. Tappelin vähän aikaa tuon latauksen kanssa, mutta lopulta luovutin ja päätin asentaa sen tuon .deb paketin kautta. Lisäsin cmd.run tilan joka lataa Discordin deb paketin heidän sivuiltaan. Sitten pienen Googlauksen jälkeen löysin stackoverflowsta avun paketin asentamiseen dpkg:n avulla saltilla.
 
-Runelite wget appimage mode 0755
+Asennus toimi oikein, mutta joka kerta kun tila ajetaan, curl lataa tiedoston uudestaan. Tämä pitkittää tilan ajoa turhaan. Googlasin ja taas stackoverflow toimitti ratkaisun. Lisäsin tilaan creates määrityksen. Tämä estää tiedoston lataamisen uudelleen. Tila näyttää vihreää ja discord asentui xubuntuun.
+
+Brave toimi saltilla plug and play tyylisesti. Tein cmd.run tilan yllä oleville komennoille ja pkg.installedin paketille brave-browser. Halusin lisätä myös kirjanmerkkejä selaimeen. Yritin tehdä file.recurse:lla mutta en saanut sitä kopioimaan koko kansiorakennetta. Päädyin käyttämään cmd.runia komennolla
+
+``
+
+Runelite on siis AppImage, eli se toimii ihan sellaisenaan ilman erillistä asennusta. Lisäsin taas cmd.run curlin, joka lataa AppImagen. Käytin samaa tekniikka kuin Discordin kanssa, eli lisäsin creates osan cmd.runiin. Sitten lisäsin vielä file.managedin ja mode 0755 AppImagelle, koska AppImage tarvitsee execute oikeuden.
 
 ![](https://i.gyazo.com/ee781515ef2a0244c0b72ad6372e5fcc.png)
 
 
 ### Lähteet:
 
-https://obsproject.com/wiki/install-instructions#linux
-https://itsfoss.com/install-discord-linux/
-https://brave.com/linux/
+OBS: https://obsproject.com/wiki/install-instructions#linux
+
+Discord: https://itsfoss.com/install-discord-linux/
+
+https://stackoverflow.com/questions/31504258/using-file-managed-for-downloading-a-file-in-salt
+
+https://stackoverflow.com/questions/31561510/saltstack-state-to-install-deb-package-file-and-dependencies
+
+Brave: https://brave.com/linux/
 
 
