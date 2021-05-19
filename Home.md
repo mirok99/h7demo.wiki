@@ -44,10 +44,19 @@ Asennus toimi oikein, mutta joka kerta kun tila ajetaan, curl lataa tiedoston uu
 
 Brave toimi saltilla plug and play tyylisesti. Tein cmd.run tilan yllä oleville komennoille ja pkg.installedin paketille brave-browser. Halusin lisätä myös kirjanmerkkejä selaimeen. Yritin tehdä file.recurse:lla mutta en saanut sitä kopioimaan koko kansiorakennetta. Päädyin käyttämään cmd.runia komennolla
 
-``
+`cp -r /srv/salt/modulitesti/skel /etc/`
 
 Runelite on siis AppImage, eli se toimii ihan sellaisenaan ilman erillistä asennusta. Lisäsin taas cmd.run curlin, joka lataa AppImagen. Käytin samaa tekniikka kuin Discordin kanssa, eli lisäsin creates osan cmd.runiin. Sitten lisäsin vielä file.managedin ja mode 0755 AppImagelle, koska AppImage tarvitsee execute oikeuden.
 
+## Testaus
+
+Asensin testiä varten uuden xubuntu 18.04.5 virtuaalikoneen. Kun kone oli käyttövalmis latasin salt-minionin ja päivitin. Palautin muistiin saltin minion-master toiminnan terokarvinen.com:in ohjeella. Lisäsin /etc/salt/minion tiedostoon masterin ip:n ja minionin id:n.
+
+Tarkistin yhteyden, ei toiminut. Nettiasetukset olivat väärät ja minion oli eri verkossa, kuin master. Vaihdon minionille manuaaliset ip asetukset ja vaihdoin ip:n samaan verkkoon masterin kanssa. Vaihdoin myös virtualboxista verkkoadapterin NAT:ista bridgediksi. Kokeilin pingiä masteriin ja meni läpi. Sain hyväksyttyä avaimen masterilla.
+
+Sitten varsinaiseen testiin. Ajoin masterilla tilan komennolla
+
+`sudo salt 'demo' state.apply modulitesti`
 
 ### Lähteet:
 
@@ -60,5 +69,7 @@ https://stackoverflow.com/questions/31504258/using-file-managed-for-downloading-
 https://stackoverflow.com/questions/31561510/saltstack-state-to-install-deb-package-file-and-dependencies
 
 Brave: https://brave.com/linux/
+
+minion-master: https://terokarvinen.com/2018/salt-quickstart-salt-stack-master-and-slave-on-ubuntu-linux/
 
 
